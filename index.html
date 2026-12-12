@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9E4F4">
+<title>历史人物趣味测试 · 看见你的选择与闪光点</title>
+<style>
+/* SECTION: base */
+:root{
+  --ink:#2D2458;--muted:#8880B0;--primary:#6B5DB8;--accent:#7B68C8;
+  --bg:#E9E4F4;--line:#DDD8EE;--paper:rgba(255,255,255,.92);--soft:#F7F4FD;
+  --shadow:0 4px 20px rgba(107,93,184,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  background:linear-gradient(150deg,#E9E4F4,#F0EBF8 55%,#E3DDF0);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin-top:0}
+.shell{width:100%;max-width:680px;margin:auto;padding:22px 16px 60px}
+.hidden{display:none!important}
+.card{
+  background:var(--paper);border:1px solid rgba(107,93,184,.08);
+  border-radius:24px;padding:24px 22px;margin-bottom:18px;box-shadow:var(--shadow);
+}
+.eyebrow{font-size:13px;color:var(--primary);font-weight:800;letter-spacing:.08em;margin-bottom:8px}
+.hint{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+.btn{
+  border:none;border-radius:16px;padding:15px 20px;cursor:pointer;font-weight:800;
+  min-height:48px;transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.choice:focus-visible,.chip:focus-visible{outline:3px solid rgba(123,104,200,.3);outline-offset:3px}
+.btn-primary{
+  width:100%;color:#fff;font-size:16px;
+  background:linear-gradient(135deg,var(--accent),var(--primary));
+  box-shadow:0 8px 24px rgba(107,93,184,.35);
+}
+.btn-ghost{
+  background:var(--soft);border:1px solid var(--line);color:var(--primary);font-size:14px;
+}
+/* SECTION: intro */
+.icon-box{
+  width:74px;height:74px;border-radius:20px;margin:6px auto 16px;
+  background:linear-gradient(135deg,var(--accent),var(--primary));
+  display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;
+  box-shadow:0 8px 28px rgba(107,93,184,.35);
+}
+.hero-title{font-size:26px;font-weight:900;text-align:center;line-height:1.35;margin-bottom:8px}
+.hero-title em{font-style:normal;color:var(--primary)}
+.hero-sub{font-size:12px;color:#9180CC;letter-spacing:3px;font-weight:700;text-align:center;margin-bottom:20px}
+.lead{font-size:14px;color:#615985;line-height:1.85;text-align:center;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.stat{
+  background:rgba(255,255,255,.86);border-radius:18px;padding:15px 10px;text-align:center;
+  box-shadow:0 2px 14px rgba(107,93,184,.08);color:#756D9E;font-size:12px;line-height:1.6;
+}
+.stat b{display:block;font-size:17px;color:var(--primary);margin-bottom:3px}
+.info-box{
+  background:rgba(255,255,255,.65);border-left:3px solid var(--primary);border-radius:14px;
+  padding:13px 16px;color:#5D5682;font-size:13px;line-height:1.75;margin-bottom:18px;
+}
+/* SECTION: prefs */
+.pref-group{margin-bottom:20px}
+.pref-label{font-size:14px;font-weight:800;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  border:1.5px solid var(--line);background:#fff;border-radius:999px;
+  padding:10px 16px;font-size:14px;cursor:pointer;min-height:44px;color:#5D5682;
+  transition:all .15s;
+}
+.chip.on{
+  border-color:var(--primary);background:linear-gradient(135deg,var(--accent),var(--primary));
+  color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(107,93,184,.3);
+}
+/* SECTION: gate */
+.gate-input{
+  display:block;width:100%;max-width:250px;margin:0 auto 14px;padding:14px 10px;
+  font-size:26px;font-weight:900;letter-spacing:14px;text-indent:14px;text-align:center;
+  color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.gate-input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(123,104,200,.15)}
+.gate-input::placeholder{color:#C9C2E4;letter-spacing:14px}
+.gate-error{font-size:13px;color:#C2557E;text-align:center;font-weight:700;margin:0 0 12px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* SECTION: quiz */
+.q-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.q-top b{color:var(--primary);font-size:15px}
+.q-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.q-bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--primary));transition:width .3s}
+.q-topic{display:inline-block;font-size:12px;font-weight:800;color:var(--primary);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.q-stem{font-size:17px;font-weight:800;line-height:1.65;margin-bottom:4px}
+.choice{
+  display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;
+  border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:15px;line-height:1.6;
+  cursor:pointer;min-height:48px;transition:all .15s;color:#453D6E;
+}
+.choice:hover{border-color:var(--accent);background:var(--soft)}
+.choice.picked{
+  border-color:var(--primary);background:linear-gradient(135deg,var(--accent),var(--primary));
+  color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(107,93,184,.3);
+}
+.q-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px}
+.q-foot .hint{flex:1;min-width:0;text-align:right}
+.fade-in{animation:fadeIn .28s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* SECTION: result */
+.r-name{font-size:30px;font-weight:900;text-align:center;margin-bottom:6px}
+.r-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+.tag{font-size:12px;font-weight:700;color:var(--primary);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.r-quote{
+  font-size:15px;color:#5D5682;line-height:1.8;text-align:center;
+  background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:18px;
+}
+.r-quote .qmark{color:var(--primary);font-weight:900}
+.percent-box{text-align:center;margin-bottom:6px}
+.percent-num{font-size:52px;font-weight:900;color:var(--primary);line-height:1.1}
+.percent-num small{font-size:22px}
+.percent-label{font-size:13px;font-weight:800;color:#756D9E;letter-spacing:.15em;margin-bottom:4px}
+.percent-note{font-size:12px;color:var(--muted);line-height:1.7;text-align:center;margin:0}
+.r-similar{font-size:13px;color:#756D9E;text-align:center;line-height:1.7;margin:12px 0 0}
+.section-title{font-size:16px;font-weight:900;margin-bottom:12px;display:flex;align-items:baseline;gap:8px}
+.section-title .no{color:var(--primary);font-size:13px;font-weight:900;letter-spacing:.05em}
+.body-text{font-size:14px;color:#4E4676;line-height:1.9;margin:0}
+.sub-note{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+/* SECTION: bars */
+.bar-row{display:grid;grid-template-columns:52px 1fr 74px;gap:10px;align-items:center;margin-bottom:12px}
+.bar-name{font-size:14px;font-weight:800}
+.bar-track{height:12px;border-radius:99px;background:var(--line);overflow:hidden;min-width:0}
+.bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--primary));transition:width .8s cubic-bezier(.2,.7,.3,1)}
+.bar-val{font-size:12px;color:#756D9E;font-weight:700;text-align:right;white-space:nowrap}
+.top-dims{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* SECTION: evidence & lines */
+.ev-item{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.ev-item:last-child{margin-bottom:0}
+.ev-title{font-size:13px;font-weight:800;color:var(--primary);margin-bottom:6px}
+.ev-body{font-size:14px;color:#4E4676;line-height:1.8;margin:0}
+.line-item{
+  display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line);
+}
+.line-item:last-child{border-bottom:none}
+.line-no{
+  flex:none;width:28px;height:28px;border-radius:10px;font-size:13px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--primary));
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.line-text{font-size:14px;color:#4E4676;line-height:1.8;margin:0;min-width:0}
+.r-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.disclaimer{font-size:12px;color:var(--muted);text-align:center;line-height:1.8;margin:0}
+@media (max-width:420px){
+  .card{padding:20px 16px}
+  .hero-title{font-size:22px}
+  .r-name{font-size:26px}
+  .r-actions{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:44px 1fr 66px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- SECTION: gate -->
+  <section id="stage-gate">
+    <div class="card">
+      <div class="icon-box">🔐</div>
+      <h1 class="hero-title">访问验证</h1>
+      <p class="hero-sub">ACCESS CODE · 解锁测试</p>
+      <p class="lead">本测试需要访问码进入。<br>请输入四位访问码解锁。</p>
+      <input id="gate-input" class="gate-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····" autocomplete="off" aria-label="四位访问码">
+      <p class="gate-error hidden" id="gate-error">访问码不正确，请重新输入。</p>
+      <button class="btn btn-primary" id="btn-unlock">解锁进入 →</button>
+      <p class="hint" style="text-align:center;margin-top:14px">访问码请向页面分享者获取。</p>
+    </div>
+  </section>
+
+  <!-- SECTION: intro -->
+  <section id="stage-intro" class="hidden">
+    <div class="card">
+      <div class="icon-box">🏛️</div>
+      <h1 class="hero-title">历史人物<em>趣味测试</em></h1>
+      <p class="hero-sub">HISTORY MIRROR · 趣味人格档案</p>
+      <p class="lead">从熟悉的人物故事里，看见自己的选择与闪光点。<br>没有标准答案，也不必成为任何人的翻版。</p>
+      <div class="stats">
+        <div class="stat"><b>古代群像</b>历代风云人物</div>
+        <div class="stat"><b>男女皆有</b>多元角色身份</div>
+        <div class="stat"><b>八维解读</b>选择倾向分析</div>
+        <div class="stat"><b>24 道题</b>即时生成档案</div>
+      </div>
+      <div class="info-box">测试说明：没有标准答案，请选择最接近真实自己的反应。结果依据你的实际选择生成，仅作趣味参考，不构成心理测评或历史评价。</div>
+      <button class="btn btn-primary" id="btn-to-prefs">开始探索 →</button>
+    </div>
+  </section>
+
+  <!-- SECTION: prefs -->
+  <section id="stage-prefs" class="hidden">
+    <div class="card">
+      <p class="eyebrow">🧭 第一步 · 档案映射偏好</p>
+      <h2 style="font-size:18px;font-weight:900;margin-bottom:6px">选择你更有代入感的人物方向</h2>
+      <p class="hint" style="margin-bottom:18px">这只影响最终人物候选范围，不影响答题内容与分数计算。</p>
+      <div class="pref-group">
+        <p class="pref-label">人物方向</p>
+        <div class="chips" id="cat-chips"></div>
+      </div>
+      <div class="pref-group">
+        <p class="pref-label">人物性别</p>
+        <div class="chips" id="gender-chips"></div>
+      </div>
+      <button class="btn btn-primary" id="btn-start">进入答题（共 24 题）→</button>
+    </div>
+  </section>
+
+  <!-- SECTION: quiz -->
+  <section id="stage-quiz" class="hidden">
+    <div class="card" id="q-card">
+      <div class="q-top"><b id="q-count">第 1 / 24 题</b><span id="q-percent">0%</span></div>
+      <div class="q-bar"><div class="q-bar-fill" id="q-bar-fill"></div></div>
+      <span class="q-topic" id="q-topic"></span>
+      <p class="q-stem" id="q-stem"></p>
+    </div>
+    <div class="card">
+      <div id="q-options"></div>
+      <div class="q-foot">
+        <button class="btn btn-ghost" id="btn-prev">← 上一题</button>
+        <p class="hint">选择后自动进入下一题</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: result -->
+  <section id="stage-result" class="hidden">
+    <div class="card">
+      <div class="icon-box">📜</div>
+      <p class="hero-sub" style="margin-bottom:10px">与你气质相近的历史人物</p>
+      <h2 class="r-name" id="r-name"></h2>
+      <div class="r-meta" id="r-meta"></div>
+      <div class="r-quote" id="r-quote"></div>
+      <div class="percent-box">
+        <p class="percent-label">🏛️ 趣味契合指数</p>
+        <div class="percent-num"><span id="r-percent">0</span><small>%</small></div>
+      </div>
+      <p class="percent-note">仅作趣味参考，不代表科学测量的相似概率。</p>
+      <p class="r-similar" id="r-similar"></p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title"><span class="no">01</span>你身上值得看见的部分</h3>
+      <p class="body-text" id="r-portrait"></p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title"><span class="no">02</span>八维选择倾向</h3>
+      <div id="r-bars"></div>
+      <div class="top-dims" id="r-top-dims"></div>
+      <p class="sub-note">只表示本次选择的侧重，不是能力高低。「常选 / 有时选 / 较少选」描述的是你在题目中的选择频率。</p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title"><span class="no">03</span>从你的选择，看见你的亮点</h3>
+      <div id="r-evidence"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title"><span class="no">04</span>现实中的你</h3>
+      <p class="body-text" id="r-reality"></p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title"><span class="no">05</span>把这份力量留给自己</h3>
+      <p class="eyebrow" style="margin-bottom:6px">长处也需要留白</p>
+      <p class="body-text" id="r-blind" style="margin-bottom:16px"></p>
+      <p class="eyebrow" style="margin-bottom:6px">给你的小建议</p>
+      <p class="body-text" id="r-advice"></p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title"><span class="no">06</span>给你的三句话</h3>
+      <div id="r-lines"></div>
+    </div>
+
+    <div class="r-actions">
+      <button class="btn btn-primary" id="btn-again">再测一次</button>
+      <button class="btn btn-ghost" id="btn-reprefs">重选人物方向</button>
+    </div>
+    <p class="disclaimer">本测试用于趣味性自我探索，不构成心理测评或历史评价。<br>人物引言为传世名句，人物速写为本页原创概括。</p>
+  </section>
+
+</div>
+
+<script>
+/* SECTION: data-dims */
+(() => {
+'use strict';
+const DIMS = ['决断','共情','开创','洞察','表达','经营','独立','担当'];
+
+/* SECTION: data-topics */
+const TOPICS = [
+  {name:'决策方式', dims:[0,3,1,5], strengths:[
+    '在信息不全时也敢于拍板、并承担结果的决断力',
+    '先看清局势与规律、再落子的洞察习惯',
+    '决策前愿意听见不同声音的共情底色',
+    '把资源、代价与后果一并算清的经营思维']},
+  {name:'面对未知', dims:[2,3,7,5], strengths:[
+    '对未知保持好奇、愿意亲手试出一条路的开创精神',
+    '进入新领域前先摸清地图与规律的洞察习惯',
+    '面对不确定也愿意先站出来兜底的担当',
+    '把冒险拆成可承受的小步试错的经营思维']},
+  {name:'团队分歧', dims:[1,4,0,5], strengths:[
+    '先理解各方立场与感受的共情能力',
+    '把复杂分歧讲清楚、说到点子上的表达力',
+    '在僵持中敢于定方向、止争论的决断力',
+    '寻找各方都能接受的可行方案的经营思维']},
+  {name:'逆境应对', dims:[7,2,6,4], strengths:[
+    '越是艰难越站稳、不轻易撒手的担当',
+    '把困境当作新起点、另辟路径的开创精神',
+    '不依赖外界评价、按自己节奏复原的独立',
+    '愿意把感受说出来、让情绪流动的表达能力']},
+  {name:'求知方式', dims:[3,2,1,6], strengths:[
+    '尊重证据、追根问底的洞察力',
+    '喜欢动手试验、在尝试中学习的开创精神',
+    '善于向人请教、在交流中吸收的共情式学习',
+    '享受独自钻研、不随大流的独立']},
+  {name:'规则与改变', dims:[2,0,5,1], strengths:[
+    '对不合理之事敢于推倒重来的开创勇气',
+    '看准方向就整体推进、不拖泥带水的决断力',
+    '先小范围试点、再稳步铺开的经营思维',
+    '改变前先照顾相关人感受的共情底色']},
+  {name:'利益取舍', dims:[0,7,6,5], strengths:[
+    '按原则快速取舍、不纠缠的决断力',
+    '宁可自己多担一点、也要守住公道的担当',
+    '主动避开利益纠葛、守住边界的独立',
+    '寻找合规又兼顾各方的双赢方案的经营思维']},
+  {name:'表达与说服', dims:[4,1,3,6], strengths:[
+    '直接把观点讲明白、以理服人的表达力',
+    '先照顾对方处境、再委婉劝说的共情能力',
+    '用事实与证据说话、让结论自己站住的洞察力',
+    '不急于说服、保留各自判断空间的独立']},
+  {name:'承诺与责任', dims:[7,1,5,0], strengths:[
+    '答应的事就一定做到的担当',
+    '扛不住时坦诚求助、不硬撑的共情与清醒',
+    '重新分工、让责任落到合适的人身上的经营思维',
+    '及时重议不可行的约定、果断止损的决断力']},
+  {name:'功成之后', dims:[6,2,4,7], strengths:[
+    '功成不恋栈、转身自有天地的独立',
+    '把一次成功当作下一段路的开创精神',
+    '把经验写下来、讲出去的表达能力',
+    '留下来继续托住后来人的担当']},
+  {name:'与人相处', dims:[1,6,4,5], strengths:[
+    '能听见言语背后需求的共情能力',
+    '亲密有间、保有自己节奏的独立',
+    '用真诚表达拉近关系的表达力',
+    '用心经营长期信任的经营思维']},
+  {name:'留下什么', dims:[4,3,2,7], strengths:[
+    '希望以作品与表达打动人的艺术气质',
+    '希望留下真实记录与规律的求真精神',
+    '希望留下新方法、新工具的开创精神',
+    '希望切实帮到具体的人的担当']}
+];
+
+/* SECTION: data-questions */
+const QUESTIONS = [
+  {t:0, stem:'团队要在信息不全的情况下定方向，大家看向你。你会怎么做？', opts:['先定一个方向，边做边修正','把已知线索摆开，找出关键变量再定','先听一轮每个人的顾虑再决定','列出几条路的代价，选损失可控的那条']},
+  {t:0, stem:'两个方案各有拥趸，会议已经拖了很久。你更倾向于？', opts:['拍板选一个，责任我来担','追问一句：我们判断的依据够吗','让反对声音把话说完再定','按投入产出算一笔账，用账说话']},
+  {t:1, stem:'一个没人做过的新机会摆在面前，风险与收益都不清楚。你的第一反应是？', opts:['有点兴奋，想第一个试试','先研究这个领域的规律和先例','如果团队需要，我愿意先上','小规模投入试水，验证后再加码']},
+  {t:1, stem:'被派去一个完全陌生的领域负责项目。你会先做什么？', opts:['直接上手，在干中学','摸清这个领域的地图再动手','先把责任扛下来，稳住大家','找到懂行的人和数据，搭好班底']},
+  {t:2, stem:'两位同事因为方案吵了起来，来找你评理。你会？', opts:['先分别听听他们各自在意什么','把分歧翻译成大家都能听懂的语言','明确表个态，让争论停下来','找一个双方都能下台阶的折中方案']},
+  {t:2, stem:'你主导的方案遭到多数人反对。你更愿意？', opts:['先弄清他们反对的真实原因','把方案的逻辑重新讲一遍','坚持推进，用结果证明','吸收反对意见，改出更可行的版本']},
+  {t:3, stem:'努力很久的事情失败了，外界还有质疑声。你通常会？', opts:['认下结果，把该收的尾收好','换个赛道，重新开始','关掉噪音，按自己的节奏恢复','把这段经历和感受写下来或说出来']},
+  {t:3, stem:'人生阶段突然被打乱，计划全部作废。你更倾向于？', opts:['先稳住身边需要我的人','把废墟当作空地，重新规划','退回到自己的生活里，慢慢修复','找信任的人聊聊，让情绪先落地']},
+  {t:4, stem:'想搞懂一个复杂的新知识，你更常用的方式是？', opts:['查资料、比对证据，追到源头','动手做个小实验验证一下','找懂的人请教，边聊边学','自己安静啃书，慢慢想透']},
+  {t:4, stem:'面对一个说法不一的争议问题，你会？', opts:['交叉核对各方证据再下结论','设计一个能验证的办法','听听不同立场的人怎么说','先保留判断，不急着站队']},
+  {t:5, stem:'你发现一条沿用多年的规矩明显不合理。你会？', opts:['提出一套新做法，推动整体替换','看准时机，直接拍板改','先在一个小范围试出效果再推广','先和受影响的人聊聊，再动手改']},
+  {t:5, stem:'团队惯例效率低下，但大家都习惯了。你更愿意？', opts:['设计新流程，让大家看到另一种可能','定个时间点，直接切换新做法','新旧并行一段时间，用数据说话','先争取关键伙伴的理解和支持']},
+  {t:6, stem:'亲友想借你的名义获得一点便利，规则上说不通。你会？', opts:['直接说明不行，长痛不如短痛','宁可自己吃亏，也不破规矩','干脆退出这件事，避开纠葛','找一个合规又能帮到对方的正路']},
+  {t:6, stem:'一笔利益摆在面前，拿了不违规但会伤害他人。你倾向于？', opts:['快速决断：不拿，翻篇','主动让出自己那份，保住整体','不参与分配，保持距离','重新设计分法，让各方都过得去']},
+  {t:7, stem:'你想让一个重要的人改变想法。你更常用的方式是？', opts:['把观点直接讲清楚，以理服人','先体谅对方的处境，再委婉劝说','摆事实和证据，让结论自己说话','说清我的立场，剩下的留给对方判断']},
+  {t:7, stem:'你的观点在讨论中少数派。你会？', opts:['完整陈述理由，争取被理解','换一种对方听得进去的说法','引用可靠的事实与数据支撑','保留意见，不强行说服任何人']},
+  {t:8, stem:'答应别人的事，发现自己快扛不住了。你会？', opts:['咬牙也要做到，承诺就是承诺','坦诚说明困难，请对方一起想办法','重新分工，让合适的人分担','及时说清做不到的部分，重新约定']},
+  {t:8, stem:'一个长期承诺正在消耗你，但中途退出会连累别人。你更倾向于？', opts:['坚持到底，善始善终','和同伴坦白状态，寻求支援','调整投入方式，让承诺可持续','果断重新约定边界，避免更大损失']},
+  {t:9, stem:'一件大事终于做成了，掌声正盛。你更想？', opts:['功成身退，去做自己的事','马不停蹄，开启下一个挑战','把过程与经验写成文字留给后来人','留下来，把摊子交给可靠的人再走']},
+  {t:9, stem:'如果给人生下半场选一个主题，你更选？', opts:['自由：按自己的心意生活','开拓：去没去过的地方做事','著述：把所思所学留下来','守护：陪重要的人走长路']},
+  {t:10, stem:'和重要的人相处，你更看重？', opts:['能接住彼此的情绪和难处','再亲密也保有各自的空间','把在意说出口，不靠猜','细水长流地经营信任']},
+  {t:10, stem:'朋友深夜找你倾诉，而你也很累。你会？', opts:['先听他说完，感受比建议重要','温和说明状态，约一个更好的时间','直接告诉他我的真实想法和建议','认真回应，但保留自己的休息边界']},
+  {t:11, stem:'如果只能给世界留下一样东西，你更希望是？', opts:['一部能打动人的作品','一份经得起检验的真实记录','一件改变做事方式的新工具','一群因你而过得更好的人']},
+  {t:11, stem:'多年后别人提起你，你更希望听到哪句？', opts:['他写的东西，至今还在打动人','他记录的东西，都是真的','他发明的办法，现在还在用','他帮过的人，都记得他']}
+];
+
+/* SECTION: data-archetypes */
+const ARCH = {
+  ruler:{label:'定局者',tags:['格局','决断','秩序'],vec:[95,55,70,72,62,84,58,91],
+    portrait:'你习惯先看全局，再决定局部如何落子。面对混乱，你的本能不是躲开，而是建立次序、分清轻重，并为最终结果负责。别人犹豫的时候，你已经在想「定了之后怎么办」。',
+    blind:'容易把效率放在感受前面，让身边人误以为你只关心结果、不关心人。',
+    reality:'在团队里，你常常自然成为那个拍板、兜底、整合资源的人。事情越乱，你的价值越明显。',
+    advice:'保留决断力，也给不同的声音一点抵达核心的时间——被听见的反对意见，往往是免费的护栏。',
+    lines:['你不必为每一次混乱负责，但混乱总会因为你的出现而有了次序。','决断是你的天赋，倾听会让这份天赋走得更远。','愿你定的每一个局，都留有一扇给他人也给自己的窗。']},
+  strategist:{label:'谋略家',tags:['洞察','布局','克制'],vec:[76,48,66,98,55,72,78,67],
+    portrait:'你很少被表面的热闹牵着走。你善于从碎片里识别规律，把眼前得失放进更长的时间轴，然后选择最有杠杆的那一步。你的安静不是没有主张，而是主张还没到出手的时候。',
+    blind:'思考过深时，可能错过需要快速行动的窗口，也可能让同伴猜不透你的立场。',
+    reality:'你通常是局面中的观察者和设计者，擅长提前准备第二方案，别人眼里的运气多半是你的预演。',
+    advice:'好谋略需要落地。当信息已经足够，就允许自己果断下注——不完美的行动胜过完美的等待。',
+    lines:['你看棋看得远，也别忘了偶尔落一颗「不为什么」的子。','深思是你的锋芒，出手是你的成全。','愿你算无遗策之后，仍敢为热爱冒一次算不清的险。']},
+  pioneer:{label:'开路者',tags:['冒险','行动','边界'],vec:[82,50,99,62,60,55,86,78],
+    portrait:'你对未知有天然的好奇。与其沿着成熟的路线重复，你更愿意承担试错的成本，亲手把不存在的路走成可以抵达的地图。「没人做过」对你不是警告，而是邀请。',
+    blind:'容易被新鲜目标吸引，低估长期维护与收尾的价值，让开出来的路荒在半途。',
+    reality:'面对新项目，你往往是第一个说「可以试试」的人，你的行动力会点燃整个团队。',
+    advice:'每次开路之前，先为持续投入和退出条件各留一条线——开路者也要给自己留退路。',
+    lines:['世界地图上那些新的线，都是像你这样的人先走出来的。','勇敢不是不害怕，是害怕之后仍然迈出第一步。','愿你开出的每条路，都有人接着走，也有人等你回。']},
+  diplomat:{label:'连接者',tags:['共情','协调','关系'],vec:[58,98,62,78,82,74,48,66],
+    portrait:'你能听见言语背后的需求，也懂得在立场之间寻找可以被共同接受的第三条路。你相信连接本身就是一种力量：让不同的人愿意坐在同一张桌前，本身已是成就。',
+    blind:'过于照顾关系时，可能把自己的真实边界放到最后，久了会累，也会委屈。',
+    reality:'你擅长缓和冲突、翻译分歧，是团队里那个「有你在就吵不起来」的人。',
+    advice:'好的和解不靠自我牺牲。清晰说出自己的条件，别人反而更知道如何尊重你。',
+    lines:['你搭的桥，让多少原本对立的人走到了彼此身边。','连接世界之前，先记得连接自己。','愿你的温柔有边界，你的善意有回音。']},
+  scholar:{label:'求真者',tags:['求知','理性','专注'],vec:[56,60,68,96,70,58,88,62],
+    portrait:'你尊重证据、逻辑和长期积累。比起马上被看见，你更愿意把一件事研究透彻，让结论经得住时间和反复推敲。你的满足感来自「弄懂了」，而不是「被夸了」。',
+    blind:'可能因标准过高而推迟表达，也可能因为专注而显得不够热络。',
+    reality:'你是复杂问题里的深潜者，擅长把混乱的知识整理成清晰的框架，是别人卡住时想求助的人。',
+    advice:'不要等到百分之百确定才开口。阶段性的分享，也能让知识继续生长。',
+    lines:['你求的每一个「真」，都在替这个世界校准刻度。','深刻不必孤独，你的发现值得被更多人看见。','愿你穷尽的事理之中，始终留着一点对世界的温情。']},
+  reformer:{label:'破局者',tags:['改革','勇气','原则'],vec:[88,66,94,80,82,68,91,86],
+    portrait:'你对「不合理但大家已经习惯」的事尤其敏感。只要确认方向正确，你愿意承受质疑，推动规则、观念或系统发生真正的变化。「向来如此」四个字，说服不了你。',
+    blind:'推进过快时，容易低估旧结构的惯性和他人的安全感，把可以同行的人推成了阻力。',
+    reality:'你不喜欢用「习惯」解释问题，会主动寻找更好的做法，是组织里稀缺的更新力量。',
+    advice:'改变不仅需要锋芒，也需要节奏、同盟和可复制的路径。慢半步，往往快一程。',
+    lines:['你敢于质疑的那句「凭什么」，是许多进步的起点。','破局者的勇敢，也包含等待的耐心。','愿你推翻旧墙的时候，手里已经握着新砖。']},
+  artist:{label:'表达者',tags:['审美','感受','创造'],vec:[48,88,82,79,99,46,93,55],
+    portrait:'你对情绪、语言与美有敏锐的触觉。你能把难以言明的经验转化为作品、叙事或气氛，让别人从中看见自己。你的表达不是装饰，而是你理解世界的方式。',
+    blind:'感受过载时，容易把现实责任视作对自由的压迫，让灵感失去了落地的容器。',
+    reality:'你靠表达整理世界，也常以独特的审美为普通生活重新命名，身边人因你而看见更多细节。',
+    advice:'为灵感建立稳定的容器——规律和自由并不互相排斥，规律往往是自由的脚手架。',
+    lines:['你写下的每一种感受，都替说不出口的人说了话。','敏感不是负担，是世界递给你的话筒。','愿你的才华有处安放，你的感受有人接住。']},
+  guardian:{label:'守护者',tags:['担当','忠诚','坚韧'],vec:[78,82,55,68,54,76,60,99],
+    portrait:'你把承诺看得很重。越是艰难的局面，你越倾向于站稳、照顾整体，并用可靠的行动保护自己认定的人和价值。你的存在感不靠声量，靠的是「一直在」。',
+    blind:'习惯坚强会让你忘记求助，也会把本不属于你的责任背在身上。',
+    reality:'别人遇到真正的难题时，往往第一个想到你。你是那种「有你在就安心」的人。',
+    advice:'担当不是无限透支。让值得信任的人也有机会支持你——被守护，也是你的权利。',
+    lines:['你守护的人和事，都因你而多了一份确定的安全感。','铠甲穿久了，也记得留一处柔软给自己。','愿你守住的灯火里，始终有一盏是为你自己点的。']},
+  merchant:{label:'经营者',tags:['务实','资源','长线'],vec:[72,65,74,78,73,99,64,71],
+    portrait:'你善于让资源流动起来，既看见价值，也看见实现价值的路径。你重视信用、效率与可持续，而不是一时的漂亮数字。你相信把账算清，是对所有参与者最大的尊重。',
+    blind:'过于计算投入产出时，可能忽略无法量化的情感价值，让关系变成了报表。',
+    reality:'你擅长把想法变成项目，把零散的人脉和资源组织成可运行的系统，是天生的操盘手。',
+    advice:'继续算清大账，同时给少数重要的人与事保留「不计回报」的额度。',
+    lines:['你让静止的资源流动起来，这本身就是一种创造。','最精明的账本里，也要给情义留一页空白。','愿你经营的每一盘生意，都经得起时间和人心的复算。']},
+  free:{label:'自守者',tags:['自由','清醒','边界'],vec:[52,72,62,84,77,43,99,58],
+    portrait:'你重视精神自由与个人节奏，不愿为了不值得的评价消耗自己。你清醒地知道什么属于自己，也敢于离开失真的秩序。你的退，不是逃避，而是选择。',
+    blind:'过早抽身，可能让机会、影响力和深层连接一起变小。',
+    reality:'你有自己的价值坐标，不容易被集体情绪裹挟，是朋友圈里那个「活得明白」的人。',
+    advice:'守住边界，但别把所有复杂的协作都理解为对自由的冒犯——有些羁绊是翅膀，不是绳子。',
+    lines:['你不肯折的腰，撑起了许多人不敢挺直的背。','自由不是没有牵挂，而是牵挂由你自己选择。','愿你的清醒里带着暖意，你的边界外仍有春天。']}
+};
+
+/* SECTION: data-people */
+const P=(name,gender,era,role,cat,arch,line,isQuote)=>({name,gender,era,role,cat,arch,line,isQuote:!!isQuote});
+const PEOPLE=[
+  P('秦始皇','m','秦','大一统帝王',1,'ruler','把分散的天下，拧成同一个方向。'),
+  P('汉武帝','m','西汉','拓疆型帝王',1,'ruler','把版图与想象，一起推向更远处。'),
+  P('李世民','m','唐','纳谏型帝王',1,'ruler','以人为镜，可以明得失。',true),
+  P('武则天','f','唐','一代女皇',1,'ruler','在无人走过的路上，走出自己的王座。'),
+  P('朱元璋','m','明','开国皇帝',1,'ruler','命运给得少，就自己打出一片天。'),
+  P('商鞅','m','战国','制度改革家',1,'reformer','真正的改变，要落进可以执行的制度。'),
+  P('王安石','m','北宋','改革家',1,'reformer','不畏浮云遮望眼，自缘身在最高层。',true),
+  P('张居正','m','明','改革家',1,'reformer','宏大的愿望，必须变成可执行的次序。'),
+  P('诸葛亮','m','三国','政治家·军事家',2,'strategist','鞠躬尽瘁，死而后已。',true),
+  P('张良','m','西汉','克制型谋士',2,'strategist','最高明的一步，常在喧嚣之外。'),
+  P('孙武','m','春秋','军事家',2,'strategist','知己知彼，百战不殆。',true),
+  P('韩信','m','西汉','军事家',2,'strategist','动兵之前，先看清地势与人心。'),
+  P('岳飞','m','南宋','忠勇型将领',2,'guardian','莫等闲、白了少年头，空悲切。',true),
+  P('卫青','m','西汉','稳健型将领',2,'guardian','功劳不必喧哗，胜负自有答案。'),
+  P('戚继光','m','明','治军型将领',2,'guardian','真正的强大，来自训练和纪律。'),
+  P('霍去病','m','西汉','进击型将领',2,'pioneer','匈奴未灭，无以家为也。',true),
+  P('秦良玉','f','明末','巾帼将军',2,'guardian','正史将相列传中，独留其名的女将军。'),
+  P('妇好','f','商','女将军·祭司',2,'pioneer','三千年前的甲骨上，刻着她领兵的记载。'),
+  P('文天祥','m','南宋','政治家·诗人',2,'guardian','人生自古谁无死，留取丹心照汗青。',true),
+  P('李白','m','唐','浪漫主义诗人',3,'artist','天生我材必有用，千金散尽还复来。',true),
+  P('杜甫','m','唐','现实主义诗人',3,'guardian','安得广厦千万间，大庇天下寒士俱欢颜。',true),
+  P('苏轼','m','北宋','旷达型文豪',3,'artist','竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。',true),
+  P('李清照','f','宋','婉约词宗',3,'artist','生当作人杰，死亦为鬼雄。',true),
+  P('陶渊明','m','东晋','自守型诗人',3,'free','采菊东篱下，悠然见南山。',true),
+  P('辛弃疾','m','南宋','豪放词人·将领',3,'guardian','醉里挑灯看剑，梦回吹角连营。',true),
+  P('屈原','m','战国','诗人·政治家',3,'artist','路漫漫其修远兮，吾将上下而求索。',true),
+  P('谢道韫','f','东晋','才女·诗人',3,'artist','未若柳絮因风起。',true),
+  P('卓文君','f','西汉','才女',3,'free','愿得一心人，白头不相离。',true),
+  P('上官婉儿','f','唐','女官·诗人',3,'diplomat','以一支笔，称量天下才士。'),
+  P('孔子','m','春秋','教育家·思想家',4,'scholar','学而不思则罔，思而不学则殆。',true),
+  P('孟子','m','战国','思想家',4,'reformer','虽千万人，吾往矣。',true),
+  P('墨子','m','战国','实践型思想家',4,'reformer','兼相爱，交相利。',true),
+  P('王阳明','m','明','心学家',4,'scholar','此心光明，亦复何言。',true),
+  P('司马迁','m','西汉','史学家',4,'scholar','人固有一死，或重于泰山，或轻于鸿毛。',true),
+  P('张衡','m','东汉','科学家',4,'scholar','天地虽远，规律可以被测量。'),
+  P('祖冲之','m','南北朝','数学家',4,'scholar','把圆周率推进到小数点后七位的人。'),
+  P('沈括','m','北宋','博物学家',4,'scholar','万物皆可观察，经验皆可验证。'),
+  P('李时珍','m','明','医药学家',4,'scholar','一味一药，都要经得住亲自查证。'),
+  P('班昭','f','东汉','史学家·文学家',4,'scholar','续成《汉书》，也写下自己的声音。'),
+  P('王贞仪','f','清','女科学家',4,'scholar','在闺房中演算日月食，仰望同一片星空。'),
+  P('张载','m','北宋','思想家',4,'scholar','为天地立心，为生民立命。',true),
+  P('张骞','m','西汉','开路型使者',5,'pioneer','路不是等来的，是一步一步走出来的。'),
+  P('郑和','m','明','航海家',5,'pioneer','七下西洋，把海图铺向未知。'),
+  P('玄奘','m','唐','求法高僧',5,'scholar','真理值得一段漫长的路。'),
+  P('鉴真','m','唐','文化传播者',5,'guardian','六次东渡，风浪不改已确认的方向。'),
+  P('鲁班','m','春秋','工匠·发明家',5,'pioneer','手里的尺度，能把想象变成器物。'),
+  P('蔡伦','m','东汉','造纸术改进者',5,'pioneer','好工具，会让知识走得更远。'),
+  P('毕昇','m','北宋','活字印刷发明者',5,'pioneer','把繁复拆开，世界便能重新排列。'),
+  P('黄道婆','f','元','棉纺织技术革新者',5,'pioneer','把一门手艺带回故乡，暖了千万人。'),
+  P('徐霞客','m','明','旅行家·地理学家',5,'pioneer','山河的答案，要亲自走进去寻找。'),
+  P('陆羽','m','唐','茶学家',5,'scholar','一件寻常之物，也值得穷尽其理。'),
+  P('晏婴','m','春秋','外交家',5,'diplomat','言语不必高声，也能守住立场。'),
+  P('管仲','m','春秋','政治家·改革家',5,'merchant','善用资源，才能让秩序真正长久。'),
+  P('范蠡','m','春秋','谋臣·商人',5,'merchant','功成身退，又把经营做成了学问。'),
+  P('王昭君','f','西汉','和亲使者',5,'diplomat','一个人远行，换来边境数十年的安宁。')
+];
+const CATS=['不限','帝王·改革家','谋士·将领','文人·诗人','学者·思想家','行者·工匠'];
+const GENDERS=[['all','不限'],['m','男性人物'],['f','女性人物']];
+
+/* SECTION: state */
+const state={cat:0,gender:'all',qi:0,answers:[],order:[]};
+const $=id=>document.getElementById(id);
+const stages=['stage-gate','stage-intro','stage-prefs','stage-quiz','stage-result'];
+function show(id){stages.forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo({top:0,behavior:'auto'});}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+
+/* SECTION: prefs-ui */
+function buildChips(){
+  const cc=$('cat-chips');cc.textContent='';
+  CATS.forEach((name,i)=>{
+    const b=el('button','chip'+(state.cat===i?' on':''),name);b.type='button';
+    b.addEventListener('click',()=>{state.cat=i;buildChips();});
+    cc.appendChild(b);
+  });
+  const gc=$('gender-chips');gc.textContent='';
+  GENDERS.forEach(([key,name])=>{
+    const b=el('button','chip'+(state.gender===key?' on':''),name);b.type='button';
+    b.addEventListener('click',()=>{state.gender=key;buildChips();});
+    gc.appendChild(b);
+  });
+}
+
+/* SECTION: quiz-logic */
+function rotateOptions(opts,seed){
+  const shift=seed%4;let copy=opts.slice(shift).concat(opts.slice(0,shift));
+  if(Math.floor(seed/4)%2)copy=copy.reverse();
+  return copy;
+}
+function startQuiz(){
+  state.qi=0;state.answers=new Array(QUESTIONS.length).fill(-1);
+  state.order=QUESTIONS.map((q,i)=>rotateOptions([0,1,2,3],i*7+3));
+  show('stage-quiz');renderQuestion();
+}
+function renderQuestion(){
+  const i=state.qi,q=QUESTIONS[i],topic=TOPICS[q.t];
+  $('q-count').textContent='第 '+(i+1)+' / '+QUESTIONS.length+' 题';
+  const pct=Math.round(i/QUESTIONS.length*100);
+  $('q-percent').textContent=pct+'%';
+  $('q-bar-fill').style.width=pct+'%';
+  $('q-topic').textContent=topic.name;
+  $('q-stem').textContent=q.stem;
+  const box=$('q-options');box.textContent='';
+  state.order[i].forEach(style=>{
+    const b=el('button','choice'+(state.answers[i]===style?' picked':''),q.opts[style]);
+    b.type='button';
+    b.addEventListener('click',()=>pick(style,b));
+    box.appendChild(b);
+  });
+  $('btn-prev').disabled=i===0;
+  $('btn-prev').style.opacity=i===0?'.45':'1';
+  const card=$('q-card');card.classList.remove('fade-in');void card.offsetWidth;card.classList.add('fade-in');
+}
+function pick(style,btn){
+  state.answers[state.qi]=style;
+  Array.from($('q-options').children).forEach(c=>c.classList.remove('picked'));
+  btn.classList.add('picked');
+  setTimeout(()=>{
+    if(state.qi<QUESTIONS.length-1){state.qi++;renderQuestion();}
+    else finish();
+  },280);
+}
+
+/* SECTION: scoring */
+function nameJitter(name){
+  let h=0;for(const ch of name)h=(h*31+ch.codePointAt(0))>>>0;
+  return DIMS.map((_,i)=>((h>>>(i*3))%13)-6);
+}
+function personVec(p){
+  const base=ARCH[p.arch].vec,jit=nameJitter(p.name);
+  return base.map((v,i)=>Math.max(5,Math.min(100,v+jit[i])));
+}
+function cosine(a,b){
+  let dot=0,na=0,nb=0;
+  for(let i=0;i<a.length;i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i];}
+  return dot/(Math.sqrt(na)*Math.sqrt(nb)||1);
+}
+function computeResult(){
+  const offered={},chosen={};
+  QUESTIONS.forEach((q,i)=>{
+    const topic=TOPICS[q.t],style=state.answers[i];
+    topic.dims.forEach(d=>{const k=DIMS[d];offered[k]=(offered[k]||0)+1;});
+    const dim=DIMS[topic.dims[style]];
+    chosen[dim]=(chosen[dim]||0)+1;
+  });
+  const scores=DIMS.map(d=>Math.round(100*(chosen[d]||0)/(offered[d]||1)));
+  let pool=PEOPLE.filter(p=>(state.cat===0||p.cat===state.cat)&&(state.gender==='all'||p.gender===state.gender));
+  if(!pool.length)pool=PEOPLE;
+  const vec=scores.map(s=>s+8);
+  const ranked=pool.map(p=>({p,sim:cosine(vec,personVec(p))})).sort((a,b)=>b.sim-a.sim);
+  const winner=ranked[0];
+  const runner=ranked.find(r=>r.p.name!==winner.p.name);
+  const pct=Math.max(52,Math.min(99,Math.round(winner.sim*100)));
+  const ev=[];const used=new Set();
+  const cand=QUESTIONS.map((q,i)=>({q,i,style:state.answers[i],dimIdx:TOPICS[q.t].dims[state.answers[i]]}))
+    .sort((a,b)=>scores[b.dimIdx]-scores[a.dimIdx]||a.i-b.i);
+  for(const c of cand){
+    if(used.has(c.q.t))continue;used.add(c.q.t);
+    ev.push({topic:TOPICS[c.q.t].name,answer:c.q.opts[c.style],strength:TOPICS[c.q.t].strengths[c.style]});
+    if(ev.length===3)break;
+  }
+  const top=DIMS.map((d,i)=>[d,scores[i]]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  return {person:winner.p,scores,pct,ev,top,runner:runner?runner.p:null};
+}
+
+/* SECTION: result-render */
+function finish(){
+  const r=computeResult(),p=r.person,a=ARCH[p.arch];
+  $('r-name').textContent=p.name;
+  const meta=$('r-meta');meta.textContent='';
+  [p.era,p.role,a.label].forEach(t=>meta.appendChild(el('span','tag',t)));
+  a.tags.forEach(t=>meta.appendChild(el('span','tag','#'+t)));
+  const quote=$('r-quote');quote.textContent='';
+  if(p.isQuote){
+    quote.appendChild(el('span','qmark','「'));
+    quote.appendChild(document.createTextNode(p.line));
+    quote.appendChild(el('span','qmark','」'));
+  }else{
+    quote.appendChild(el('span','qmark','人物速写 · '));
+    quote.appendChild(document.createTextNode(p.line));
+  }
+  $('r-percent').textContent=String(r.pct);
+  $('r-similar').textContent=r.runner?('也有相近之处：'+r.runner.name+'（'+ARCH[r.runner.arch].label+'）。相近的是某些处事方式，不是人生得分。'):'相近的是某些处事方式，不是人生得分。你不必成为任何人的翻版。';
+  $('r-portrait').textContent=a.portrait;
+  $('r-reality').textContent=a.reality;
+  $('r-blind').textContent=a.blind;
+  $('r-advice').textContent=a.advice;
+  const bars=$('r-bars');bars.textContent='';
+  const fills=[];
+  DIMS.forEach((d,i)=>{
+    const row=el('div','bar-row');
+    row.appendChild(el('span','bar-name',d));
+    const track=el('div','bar-track'),fill=el('div','bar-fill');
+    track.appendChild(fill);row.appendChild(track);
+    const label=r.scores[i]>=50?'常选':r.scores[i]>=25?'有时选':'较少选';
+    row.appendChild(el('span','bar-val',r.scores[i]+'% · '+label));
+    bars.appendChild(row);fills.push([fill,r.scores[i]]);
+  });
+  const td=$('r-top-dims');td.textContent='';
+  td.appendChild(el('span','hint','本次前三倾向：'));
+  r.top.forEach(([d,s])=>td.appendChild(el('span','tag',d+' '+s+'%')));
+  const evBox=$('r-evidence');evBox.textContent='';
+  r.ev.forEach(e=>{
+    const item=el('div','ev-item');
+    item.appendChild(el('p','ev-title','你的选择 · '+e.topic));
+    item.appendChild(el('p','ev-body','你选择了「'+e.answer+'」，体现出你'+e.strength+'。'));
+    evBox.appendChild(item);
+  });
+  const lines=$('r-lines');lines.textContent='';
+  a.lines.forEach((t,i)=>{
+    const item=el('div','line-item');
+    item.appendChild(el('span','line-no',String(i+1).padStart(2,'0')));
+    item.appendChild(el('p','line-text',t));
+    lines.appendChild(item);
+  });
+  show('stage-result');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    fills.forEach(([f,v])=>{f.style.width=Math.max(3,v)+'%';});
+  }));
+}
+
+/* SECTION: gate-logic */
+const ACCESS_CODE='7788';
+function tryUnlock(){
+  const v=$('gate-input').value.trim();
+  if(v===ACCESS_CODE){
+    try{sessionStorage.setItem('lsrm-unlocked','1');}catch(e){}
+    $('gate-error').classList.add('hidden');
+    show('stage-intro');
+  }else{
+    $('gate-error').classList.remove('hidden');
+    const inp=$('gate-input');
+    inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');
+    inp.value='';inp.focus();
+  }
+}
+$('gate-input').addEventListener('input',e=>{
+  e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);
+  $('gate-error').classList.add('hidden');
+});
+$('gate-input').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock();});
+$('btn-unlock').addEventListener('click',tryUnlock);
+let unlocked=false;
+try{unlocked=sessionStorage.getItem('lsrm-unlocked')==='1';}catch(e){}
+if(unlocked){show('stage-intro');}
+else{show('stage-gate');setTimeout(()=>$('gate-input').focus(),300);}
+
+/* SECTION: bindings */
+$('btn-to-prefs').addEventListener('click',()=>{buildChips();show('stage-prefs');});
+$('btn-start').addEventListener('click',startQuiz);
+$('btn-prev').addEventListener('click',()=>{if(state.qi>0){state.qi--;renderQuestion();}});
+$('btn-again').addEventListener('click',startQuiz);
+$('btn-reprefs').addEventListener('click',()=>{buildChips();show('stage-prefs');});
+})();
+</script>
+</body>
+</html>
